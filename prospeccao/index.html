@@ -4,89 +4,96 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#13286B">
-<title>Prospecção · Máquina de Captação</title>
+<meta name="theme-color" content="#2F43F0">
+<title>auge · Prospecção</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-/* Ferramenta interna: formulário fixo à esquerda, mensagens geradas à direita. Mesmas cores da página de vendas. */
+/* Ferramenta interna: formulário fixo à esquerda, mensagens geradas à direita. Paleta auge. */
 :root{
-  --bg:#F3F5FA; --surface:#FFFFFF; --ink:#0B1330; --muted:#4D5675; --line:#DDE2EE;
-  --navy:#13286B; --navy-deep:#0B1A4A; --red:#E3262E; --yellow:#FFC814; --yellow-ink:#0A0A0A; --green:#1E9E52; --soft:#E7ECF8;
-  --f-body:"Audit Sans","Archivo","Segoe UI",system-ui,sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --azul:#2F43F0; --amarelo:#FFD23F; --amarelo-sombra:#C99A00; --tinta:#14162B; --nevoa:#F4F5F9;
+  --muted:#5A5F78; --line:#E2E4EE; --wa:#1E9E52; --soft:#E8EBFE;
+  --display:"Inter Tight","Segoe UI",system-ui,sans-serif;
+  --body:"Inter","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   color-scheme:light;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
-h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.15}
+body{margin:0;background:var(--nevoa);color:var(--tinta);font:400 16px/1.55 var(--body)}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.15}
 p{margin:0}
-.top{background:var(--navy-deep);color:#F4F5F8;padding:16px max(20px, env(safe-area-inset-left, 0px))}
+.top{background:var(--azul);color:#FFFFFF;padding:14px max(20px, env(safe-area-inset-left, 0px))}
 .top .in{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.top h1{font-size:1.15rem;font-weight:900}
-.top span{font-family:var(--f-mono);font-size:.74rem;color:#B7C1DD}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:30px;height:30px}
+.logo b{font:800 1.4rem/1 var(--display);letter-spacing:-.06em}
+.logo em{font:500 1rem var(--display);font-style:normal;opacity:.8}
+.top span.note{font:500 .74rem var(--mono);opacity:.85}
 .layout{max-width:1200px;margin:0 auto;padding:28px max(20px, env(safe-area-inset-right, 0px)) 60px max(20px, env(safe-area-inset-left, 0px));display:grid;grid-template-columns:380px 1fr;gap:28px;align-items:start}
 .layout > *{min-width:0}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card{background:#FFFFFF;border:1px solid var(--line);border-radius:20px;padding:22px}
 form.card{position:sticky;top:16px;display:flex;flex-direction:column;gap:12px}
-.lbl{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--red)}
+.lbl{font:700 .7rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--azul)}
 label{font-weight:700;font-size:.88rem;display:flex;flex-direction:column;gap:6px}
 label small{font-weight:500;color:var(--muted)}
-input,select{font:inherit;font-weight:500;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
-input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px var(--soft)}
+input,select{font:inherit;font-weight:500;color:var(--tinta);background:var(--nevoa);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+input:focus,select:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px rgba(47,67,240,.18)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .row > *{min-width:0}
 hr{border:0;border-top:1px dashed var(--line);margin:4px 0;width:100%}
 .out{display:flex;flex-direction:column;gap:18px}
-.link-card{background:var(--navy);color:#F4F5F8;border:0}
-.link-card .lbl{color:var(--yellow)}
-.link-card code{display:block;font-family:var(--f-mono);font-size:.82rem;word-break:break-all;background:rgba(255,255,255,.08);border-radius:10px;padding:12px;margin:10px 0 12px}
+.link-card{background:var(--azul);color:#FFFFFF;border:0}
+.link-card .lbl{color:var(--amarelo)}
+.link-card code{display:block;font:500 .82rem var(--mono);word-break:break-all;background:rgba(255,255,255,.12);border-radius:10px;padding:12px;margin:10px 0 14px}
 .group-title{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:6px}
-.group-title h2{font-size:1.25rem;font-weight:900}
+.group-title h2{font-size:1.3rem}
 .group-title p{color:var(--muted);font-size:.92rem}
 .msg{display:flex;flex-direction:column;gap:10px}
 .msg-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.msg-head h3{font-size:1rem;font-weight:800}
-.when{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;background:var(--soft);color:var(--navy);padding:3px 9px;border-radius:99px;font-weight:700;white-space:nowrap}
+.msg-head h3{font-size:1.02rem}
+.when{font:700 .7rem var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--soft);color:var(--azul);padding:3px 9px;border-radius:99px;white-space:nowrap}
 .bubble{background:#DCF5E6;border-radius:12px;border-top-right-radius:4px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95rem}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:800;font-size:.88rem;border:0;border-radius:99px;padding:9px 16px;cursor:pointer;text-decoration:none;background:var(--navy);color:#fff}
-.btn.wa{background:var(--green)}
-.btn.yellow{background:var(--yellow);color:var(--yellow-ink)}
-.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
-.btn.done{background:var(--red)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font:800 .9rem var(--display);border:0;border-radius:12px;padding:9px 16px;cursor:pointer;text-decoration:none;background:var(--amarelo);color:var(--tinta);box-shadow:0 4px 0 var(--amarelo-sombra);margin-bottom:4px}
+.btn.wa{background:var(--wa);color:#FFFFFF;box-shadow:0 4px 0 #14703A}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.btn.done{background:var(--tinta);color:#FFFFFF;box-shadow:none}
 .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
-.tip{font-size:.86rem;color:var(--muted);border-left:3px solid var(--yellow);padding-left:12px}
+.tip{font-size:.86rem;color:var(--muted);border-left:3px solid var(--amarelo);padding-left:12px}
 @media (max-width:900px){.layout{grid-template-columns:1fr}form.card{position:static}}
 @media (max-width:480px){.row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><h1>Prospecção ativa</h1><span>Ferramenta interna · não compartilhe este link</span></div></header>
+<header class="top"><div class="in">
+  <span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#FFFFFF" fill-opacity=".14"/><g transform="translate(12 10) scale(.76)"><path d="M18 74 L50 30 L82 74" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="63" r="8.5" fill="#FFD23F"/></g></svg><b>auge</b><em>/ prospecção</em></span>
+  <span class="note">Ferramenta interna · não compartilhe este link</span>
+</div></header>
 
 <div class="layout">
   <form class="card" id="f" autocomplete="off">
     <span class="lbl">Você</span>
     <label for="eu">Seu nome<small>Fica salvo neste navegador</small><input id="eu" placeholder="Ex.: Ícaro"></label>
     <hr>
-    <span class="lbl">Contato</span>
+    <span class="lbl">Clínica</span>
     <div class="row">
       <label for="trat">Tratamento<select id="trat"><option value="">Nenhum</option><option>Dra.</option><option>Dr.</option></select></label>
       <label for="nome">Primeiro nome<input id="nome" placeholder="Ana"></label>
     </div>
-    <label for="area">Área<select id="area"></select></label>
-    <label for="termo">Termo que você pesquisou no Google<input id="termo"></label>
+    <label for="emp">Nome da clínica<input id="emp" placeholder="Clínica Sorriso"></label>
+    <label for="area">Tipo de clínica<select id="area"></select></label>
     <label for="cidade">Cidade ou bairro<input id="cidade" placeholder="Florianópolis"></label>
-    <label for="obs">O que você viu no Google
+    <label for="termo">Termo que você pesquisou no Google<small>Muda sozinho com o tipo e a cidade, mas dá para trocar</small><input id="termo"></label>
+    <label for="obs">O que você viu
       <select id="obs">
-        <option value="nao">Não aparece entre os primeiros</option>
-        <option value="abaixo">Aparece, mas abaixo dos concorrentes</option>
-        <option value="aval">Tem poucas avaliações</option>
-        <option value="site">Não tem site ou página própria</option>
+        <option value="nao">Não aparece entre os primeiros no Google</option>
+        <option value="abaixo">Aparece, mas abaixo das concorrentes</option>
+        <option value="aval">Tem poucas avaliações no Google</option>
+        <option value="agenda">Não tem agendamento online, só WhatsApp</option>
       </select>
     </label>
-    <label for="conc">Avaliações dos concorrentes do topo<small>Opcional. Ex.: 40</small><input id="conc" inputmode="numeric"></label>
+    <label for="conc">Avaliações das clínicas do topo<small>Opcional. Ex.: 120</small><input id="conc" inputmode="numeric"></label>
     <label for="tel">WhatsApp do contato<small>Opcional. Libera o botão "Abrir no WhatsApp"</small><input id="tel" type="tel" inputmode="tel" placeholder="(48) 99999-9999"></label>
   </form>
 
@@ -94,13 +101,13 @@ hr{border:0;border-top:1px dashed var(--line);margin:4px 0;width:100%}
     <div class="card link-card">
       <span class="lbl">Link personalizado do diagnóstico</span>
       <code id="link"></code>
-      <div class="actions"><button type="button" class="btn yellow" data-copy="link">Copiar link</button></div>
+      <div class="actions"><button type="button" class="btn" data-copy="link">Copiar link</button></div>
     </div>
 
     <div class="group-title"><h2>Sequência</h2><p>Mande uma de cada vez. Pare depois da última tentativa.</p></div>
     <div id="seq" class="out"></div>
 
-    <div class="group-title"><h2>Quebra de objeções</h2><p>Respostas para quando o contato responder.</p></div>
+    <div class="group-title"><h2>Respostas para objeções</h2><p>Para quando o contato responder.</p></div>
     <div id="obj" class="out"></div>
 
     <p class="tip">Prospecte manualmente, de 20 a 40 contatos por dia, de preferência num número separado do principal. Disparo em massa leva a bloqueio do número.</p>
@@ -110,42 +117,37 @@ hr{border:0;border-top:1px dashed var(--line);margin:4px 0;width:100%}
 <script>
 (function () {
   var AREAS = {
-    "Odontologia":    { termo: "dentista",               plural: "dentistas",               cli: "pacientes" },
-    "Medicina":       { termo: "médico",                 plural: "médicos",                 cli: "pacientes" },
-    "Psicologia":     { termo: "psicólogo",              plural: "psicólogos",              cli: "pacientes" },
-    "Advocacia":      { termo: "advogado",               plural: "advogados",               cli: "clientes" },
-    "Fisioterapia":   { termo: "fisioterapeuta",         plural: "fisioterapeutas",         cli: "pacientes" },
-    "Nutrição":       { termo: "nutricionista",          plural: "nutricionistas",          cli: "pacientes" },
-    "Estética":       { termo: "clínica de estética",    plural: "profissionais de estética", cli: "clientes" },
-    "Educação física":{ termo: "personal trainer",       plural: "personal trainers",       cli: "alunos" },
-    "Arquitetura":    { termo: "arquiteto",              plural: "arquitetos",              cli: "clientes" },
-    "Outra":          { termo: "",                       plural: "profissionais autônomos", cli: "clientes" }
+    "Odontológica": { termo: "clínica odontológica", plural: "clínicas odontológicas" },
+    "Médica":       { termo: "clínica médica",       plural: "clínicas médicas" },
+    "De exames":    { termo: "clínica de exames",    plural: "clínicas de exames" },
+    "De estética":  { termo: "clínica de estética",  plural: "clínicas de estética" }
   };
   var $ = function (id) { return document.getElementById(id); };
   var areaSel = $("area");
   Object.keys(AREAS).forEach(function (a) { var o = document.createElement("option"); o.textContent = a; areaSel.appendChild(o); });
   var termoTouched = false;
-  $("termo").value = AREAS[areaSel.value].termo;
+  function defaultTermo() { var c = $("cidade").value.trim(); return AREAS[areaSel.value].termo + " em " + (c || "[cidade]").toLowerCase(); }
+  $("termo").value = defaultTermo();
   $("termo").addEventListener("input", function () { termoTouched = true; });
-  areaSel.addEventListener("change", function () { if (!termoTouched) $("termo").value = AREAS[areaSel.value].termo; render(); });
+  function refreshTermo() { if (!termoTouched) $("termo").value = defaultTermo(); }
+  areaSel.addEventListener("change", refreshTermo);
+  $("cidade").addEventListener("input", refreshTermo);
   try { $("eu").value = localStorage.getItem("prosp-eu") || ""; } catch (e) {}
   $("eu").addEventListener("input", function () { try { localStorage.setItem("prosp-eu", $("eu").value); } catch (e) {} });
 
   var texts = {};
-
   function digits(s) { return (s || "").replace(/\D/g, ""); }
 
   function data() {
-    var a = AREAS[areaSel.value];
     var nome = $("nome").value.trim() || "[nome]";
     var trat = $("trat").value;
     return {
       eu: $("eu").value.trim() || "[seu nome]",
       nome: nome,
       saud: trat ? trat + " " + nome : nome,
+      emp: $("emp").value.trim() || "[clínica]",
+      plural: AREAS[areaSel.value].plural,
       termo: $("termo").value.trim() || "[termo]",
-      cidade: $("cidade").value.trim() || "[cidade]",
-      plural: a.plural, cli: a.cli,
       conc: digits($("conc").value),
       obs: $("obs").value,
       tel: digits($("tel").value)
@@ -155,35 +157,36 @@ hr{border:0;border-top:1px dashed var(--line);margin:4px 0;width:100%}
   function link(d) {
     var p = new URLSearchParams();
     if ($("nome").value.trim()) p.set("nome", $("nome").value.trim());
+    if ($("emp").value.trim()) p.set("empresa", $("emp").value.trim());
     p.set("area", areaSel.value);
     if (d.tel) p.set("tel", d.tel);
     return location.origin + "/diagnostico?" + p.toString();
   }
 
   function observacao(d) {
-    var busca = "\"" + d.termo + " em " + d.cidade + "\"";
-    var c = d.conc ? d.conc : "";
-    if (d.obs === "nao") return "Pesquisei " + busca + " no Google e seu nome não aparece entre os primeiros resultados" + (c ? ", enquanto quem aparece no topo tem mais de " + c + " avaliações." : ".");
-    if (d.obs === "abaixo") return "Pesquisei " + busca + " no Google e seu perfil aparece, mas abaixo de outros profissionais da região" + (c ? ", que têm mais de " + c + " avaliações." : ".");
-    if (d.obs === "aval") return "Vi seu perfil no Google e ele tem poucas avaliações" + (c ? ", enquanto quem aparece primeiro em " + busca + " tem mais de " + c + "." : ". Isso pesa muito na hora de alguém escolher quem procurar.");
-    return "Pesquisei seu nome no Google e não encontrei uma página sua onde quem procura " + d.termo + " consiga conhecer seu trabalho e falar direto com você.";
+    var busca = "\"" + d.termo + "\"";
+    var c = d.conc;
+    if (d.obs === "nao") return "Pesquisei " + busca + " no Google e a " + d.emp + " não aparece entre os primeiros resultados" + (c ? ", enquanto as clínicas do topo têm mais de " + c + " avaliações." : ".");
+    if (d.obs === "abaixo") return "Pesquisei " + busca + " no Google e a " + d.emp + " aparece, mas abaixo de outras clínicas da região" + (c ? ", que têm mais de " + c + " avaliações." : ".");
+    if (d.obs === "aval") return "Vi o perfil da " + d.emp + " no Google e ele tem poucas avaliações" + (c ? ", enquanto quem aparece primeiro em " + busca + " tem mais de " + c + "." : ". Isso pesa muito quando o paciente está escolhendo para onde ligar.");
+    return "Vi que na " + d.emp + " o paciente só consegue marcar pelo WhatsApp, sem agendamento direto. À noite e no fim de semana, ele fica esperando resposta.";
   }
 
   function sequence(d, L) {
     return [
       { id: "s1", t: "Abertura", w: "Dia 1", m:
-        "Oi, " + d.saud + ", tudo bem? Aqui é " + d.eu + ", trabalho com captação de " + d.cli + " para " + d.plural + ".\n\n" +
-        observacao(d) + "\n\nHoje seus " + d.cli + " chegam mais pelo Google ou por indicação?" },
+        "Oi, " + d.saud + ", tudo bem? Aqui é " + d.eu + ", da auge. A gente ajuda clínicas a não perder os pacientes que já chegam até elas.\n\n" +
+        observacao(d) + "\n\nHoje, quando um paciente novo chama no WhatsApp da " + d.emp + ", em quanto tempo ele costuma ter resposta?" },
       { id: "s2", t: "Quando responder: oferta do diagnóstico", w: "Após a resposta", m:
-        "Entendi, " + d.nome + ". Isso é muito comum entre " + d.plural + ".\n\n" +
-        "Montei um diagnóstico rápido, de 2 minutos, que mostra onde você está perdendo " + d.cli + " e quanto isso representa por mês. Já deixei com seu nome:\n" + L + "\n\n" +
-        "No final, se fizer sentido, a gente marca 20 minutos para eu te mostrar como resolver." },
+        "Entendi, " + d.nome + ". É bem comum: a maioria das " + d.plural + " perde paciente entre o primeiro contato e a consulta, sem perceber.\n\n" +
+        "Montei um diagnóstico de 2 minutos que mostra onde a " + d.emp + " perde pacientes e, numa calculadora, quanto isso representa por mês. Já deixei com seu nome:\n" + L + "\n\n" +
+        "Se fizer sentido, a gente marca 30 minutos para eu te mostrar como resolver." },
       { id: "s3", t: "Se não fizer o diagnóstico", w: "1 dia depois da oferta", m:
-        d.nome + ", conseguiu dar uma olhada no diagnóstico? Leva 2 minutos pelo celular e no final você vê sua nota de 0 a 100:\n" + L },
+        d.nome + ", conseguiu fazer o diagnóstico? Leva 2 minutos pelo celular e no final você vê a nota comercial da " + d.emp + ":\n" + L },
       { id: "s4", t: "Se não responder a abertura", w: "Dia 3", m:
-        d.saud + ", só complementando: quem pesquisa \"" + d.termo + " em " + d.cidade + "\" está procurando atendimento agora. Hoje essas pessoas estão chegando nos concorrentes.\n\nFaz sentido conversarmos sobre isso?" },
+        d.saud + ", só complementando: em clínica, o paciente que espera resposta costuma agendar com quem responde primeiro. E quem chama à noite ou no fim de semana normalmente fica sem resposta até o dia seguinte.\n\nFaz sentido conversarmos sobre isso?" },
       { id: "s5", t: "Última tentativa", w: "Dia 6", m:
-        d.saud + ", vou parar de te mandar mensagem para não incomodar. Se em algum momento quiser saber onde está perdendo " + d.cli + ", o diagnóstico fica aqui, leva 2 minutos:\n" + L }
+        d.saud + ", vou parar de te mandar mensagem para não incomodar. Se em algum momento quiser saber quanto escapa da operação da " + d.emp + ", o diagnóstico fica aqui:\n" + L }
     ];
   }
 
@@ -191,17 +194,19 @@ hr{border:0;border-top:1px dashed var(--line);margin:4px 0;width:100%}
     var site = location.origin;
     return [
       { id: "o1", t: "\"Quanto custa?\"", m:
-        "O valor depende do tamanho do projeto, por isso eu apresento depois do diagnóstico. O que posso adiantar: é um projeto sob medida, com uma implantação que dá para parcelar em até 12x e uma mensalidade pela gestão, que inclui as ferramentas.\n\nFaz o diagnóstico que em 20 minutos eu te mostro tudo: " + L },
-      { id: "o2", t: "\"Já tenho agência\" ou \"alguém já cuida disso\"", m:
-        "Ótimo, " + d.nome + ". O diagnóstico serve até para você conferir se o que está sendo feito está funcionando. Se a nota sair alta, você confirma que está em boas mãos: " + L },
-      { id: "o3", t: "\"Vivo de indicação e está bom\"", m:
-        "Que bom, indicação é sinal de trabalho bem feito. O problema é que ela não tem constância. A ideia é ter uma segunda fonte de " + d.cli + " que não dependa disso, para os meses mais fracos.\n\nO diagnóstico mostra quanto isso pode representar para você: " + L },
-      { id: "o4", t: "\"Não tenho tempo\"", m:
-        "Entendo. Por isso a gente faz toda a parte técnica e cuida de tudo todo mês. Você só acompanha os resultados. O diagnóstico leva 2 minutos e dá para fazer pelo celular agora: " + L },
-      { id: "o5", t: "\"Me manda mais informações\"", m:
-        "Claro. Aqui está tudo explicado: " + site + "\n\nMas o mais rápido é o diagnóstico, porque ele já mostra o que faz sentido no seu caso: " + L },
-      { id: "o6", t: "\"Já tentei Google e não funcionou\"", m:
-        "Faz sentido a desconfiança. Na maioria dos casos, o problema não é o Google, é a estrutura: o anúncio leva para um Instagram ou site que não gera contato, e ninguém responde rápido. A gente monta a estrutura inteira, não só o anúncio.\n\nO diagnóstico mostra onde estava o furo: " + L }
+        "Depende do volume e das especialidades da clínica, por isso eu apresento depois do diagnóstico. O formato é uma implantação, que dá para parcelar em até 12x, e uma mensalidade pela operação, com as ferramentas inclusas.\n\nFaz o diagnóstico que em 30 minutos eu te mostro tudo: " + L },
+      { id: "o2", t: "\"Minha recepção já responde\"", m:
+        "Ótimo, " + d.nome + ". A ideia não é substituir a recepção, é tirar dela o volume repetitivo e cobrir a noite e o fim de semana, quando ninguém está lá. O diagnóstico mostra quanto isso pesa hoje: " + L },
+      { id: "o3", t: "\"Paciente não gosta de robô\"", m:
+        "Concordo que paciente não gosta de atendimento travado. Mas ele gosta menos ainda de esperar. O atendimento conversa com naturalidade e passa para a recepção quando precisa de uma pessoa. Vocês aprovam as respostas antes. Vale olhar o diagnóstico: " + L },
+      { id: "o4", t: "\"Já tentei anúncio e não funcionou\"", m:
+        "Faz sentido a desconfiança. Na maioria dos casos o problema não é o anúncio, é o que acontece depois: demora na resposta e nenhum acompanhamento. A gente monta o caminho inteiro, até a consulta. O diagnóstico mostra onde estava o furo: " + L },
+      { id: "o5", t: "\"Já usamos um sistema de gestão\"", m:
+        "Não precisa trocar. A gente trabalha no comercial, antes do paciente chegar na agenda: atendimento, acompanhamento e confirmação. Quando dá para conectar ao sistema de vocês, conectamos. O diagnóstico leva 2 minutos: " + L },
+      { id: "o6", t: "\"Não temos interesse\"", m:
+        "Tranquilo, obrigado por responder! Só por curiosidade, para eu entender: hoje a agenda de vocês já está cheia, ou o momento é que não é bom para mexer nisso?" },
+      { id: "o7", t: "\"Me manda mais informações\"", m:
+        "Claro. Aqui está tudo explicado, inclusive uma calculadora de quanto escapa por mês: " + site + "\n\nMas o mais rápido é o diagnóstico, que já mostra o que faz sentido no caso da " + d.emp + ": " + L }
     ];
   }
 
@@ -243,6 +248,7 @@ hr{border:0;border-top:1px dashed var(--line);margin:4px 0;width:100%}
   }
 
   $("f").addEventListener("input", render);
+  $("f").addEventListener("change", render);
   $("f").addEventListener("submit", function (e) { e.preventDefault(); });
   render();
 })();

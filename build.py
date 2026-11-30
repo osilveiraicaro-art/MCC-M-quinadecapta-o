@@ -31,7 +31,6 @@ def page(head, body, extra_meta=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#13286B">
 {extra_meta}<style>body{{margin:0}}img{{max-width:100%}}[hidden]{{display:none!important}}</style>
 {head}
 </head>
@@ -42,45 +41,47 @@ def page(head, body, extra_meta=""):
 
 
 # Página de vendas
-sales_meta = """<meta name="description" content="Sistema de captação sob medida para profissionais autônomos: landing page, Google Meu Negócio, Google Ads, CRM e assistente de IA no WhatsApp, com gestão mensal.">
-<meta property="og:title" content="Máquina de Captação de Clientes">
-<meta property="og:description" content="Seja encontrado no Google, atenda com IA e acompanhe cada cliente. Projeto sob medida, no ar em 30 dias.">
+sales_meta = """<meta name="description" content="Infraestrutura de crescimento comercial com IA para clínicas médicas, odontológicas, de exames e de estética: tráfego, CRM, atendimento com IA e agentes de IA.">
+<meta property="og:title" content="auge · Crescimento comercial para clínicas">
+<meta property="og:description" content="Sua clínica já atrai pacientes. O problema é quantos se perdem no caminho. Calcule quanto escapa da sua operação.">
+<meta name="theme-color" content="#2F43F0">
 """
 pathlib.Path("index.html").write_text(page(head_part, body_part, sales_meta))
 
-# Página só do diagnóstico
+# Página só do diagnóstico (link da prospecção ativa)
+defs = body_part[body_part.index('<svg width="0"'):body_part.index("</defs></svg>") + len("</defs></svg>")]
+calc_sec = section(body_part, 'id="calculadora"')
 quiz = section(body_part, 'id="quiz"')
 quiz_box = quiz[quiz.index('<div class="quiz" id="quiz">'):quiz.rindex("</div>\n  </div>\n</section>") + len("</div>")]
 diag_css = """<style>
-.dhero{background:radial-gradient(120% 90% at 85% 10%, #2447A8 0%, transparent 55%), linear-gradient(120deg, var(--navy-deep) 0%, var(--navy) 60%, #1A3488 100%);padding-block:clamp(40px,6vw,72px) clamp(90px,12vw,130px)}
-.dhero .wrap{display:flex;flex-direction:column;gap:18px;max-width:820px}
-.dhero h1{font-size:clamp(1.9rem,4.4vw,3rem)}
-.dhero .pts{display:flex;flex-wrap:wrap;gap:8px 18px}
-.dhero .pts span{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:8px}
-.dhero .pts span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--yellow)}
-.dquiz{margin-top:clamp(-110px,-9vw,-70px);padding-bottom:clamp(48px,7vw,80px)}
-.dquiz .wrap{max-width:820px}
-.dfoot{border-top:1px solid var(--line);padding-block:26px}
+.dhero{padding-block:clamp(40px,6vw,72px) clamp(96px,12vw,136px)}
+.dhero .wrap{display:flex;flex-direction:column;gap:18px;max-width:860px}
+.dhero h1{font-size:clamp(1.9rem,4.4vw,3.1rem)}
+.dquiz{margin-top:clamp(-116px,-9vw,-76px);padding-bottom:clamp(48px,7vw,80px)}
+.dquiz .wrap{max-width:860px}
+.dfoot{padding-block:26px}
 .dfoot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
-.dfoot a{font-weight:700;color:var(--navy)}
+.dfoot a{font-weight:700;color:#FFFFFF}
 </style>"""
-title_base = "Descubra em 2 minutos onde você está perdendo clientes"
+title_base = "Descubra em 2 minutos onde a sua clínica perde pacientes"
 diag_body = f"""
+
+{defs}
 
 <header class="top">
   <div class="wrap">
-    <div class="logo"><i aria-hidden="true"></i>Máquina de Captação de Clientes</div>
+    <span class="logo"><svg aria-hidden="true"><use href="#auge-ic"/></svg><b>auge</b><em>/ comercial</em></span>
     <span class="fine">Diagnóstico gratuito · 2 minutos</span>
   </div>
 </header>
 
 <main>
-<section class="dhero dark">
+<section class="dhero s-azul">
   <div class="wrap">
-    <span class="eyebrow">Diagnóstico de captação</span>
+    <span class="eyebrow">Diagnóstico comercial da clínica</span>
     <h1 data-personal="{title_base}">{title_base}</h1>
-    <p class="lede muted">Responda algumas perguntas rápidas. No final, você vê sua nota de 0 a 100, os pontos que estão levando clientes para o concorrente e quanto isso representa em faturamento.</p>
-    <div class="pts"><span>Gratuito</span><span>Leva 2 minutos</span><span>Resultado na hora</span></div>
+    <p class="lede muted">Responda algumas perguntas sobre a operação comercial. No final, você vê a nota da clínica, os pontos que mais pesam e agenda uma reunião pelo WhatsApp.</p>
+    <div class="pillars-line"><span>Gratuito</span><span>Leva 2 minutos</span><span>Resultado na hora</span></div>
   </div>
 </section>
 
@@ -89,19 +90,21 @@ diag_body = f"""
     {quiz_box}
   </div>
 </section>
+
+{calc_sec}
 </main>
 
-<footer class="dfoot">
+<footer class="dfoot s-tinta">
   <div class="wrap">
-    <span class="fine">Máquina de Captação de Clientes · projeto sob medida, com gestão mensal</span>
-    <a href="/">Conhecer a solução completa</a>
+    <span class="logo"><svg aria-hidden="true"><use href="#auge-ic"/></svg><b>auge</b><em>/ comercial</em></span>
+    <a href="/">Conhecer a infraestrutura completa</a>
   </div>
 </footer>
 
 {script.replace('var PAGE_ORIGEM = "orgânico";', 'var PAGE_ORIGEM = "prospecção";', 1)}"""
-diag_head = head_part.replace("<title>Máquina de Captação de Clientes</title>",
-                              "<title>Diagnóstico de Captação</title>", 1) + "\n" + diag_css
-diag_meta = '<meta name="robots" content="noindex">\n<meta property="og:title" content="Diagnóstico de captação de clientes">\n<meta property="og:description" content="Descubra em 2 minutos onde você está perdendo clientes.">\n'
+diag_head = head_part.replace("<title>auge · Crescimento Comercial</title>",
+                              "<title>auge · Diagnóstico Comercial</title>", 1) + "\n" + diag_css
+diag_meta = '<meta name="robots" content="noindex">\n<meta name="theme-color" content="#2F43F0">\n<meta property="og:title" content="Diagnóstico comercial da clínica">\n<meta property="og:description" content="Descubra em 2 minutos onde a sua clínica perde pacientes.">\n'
 pathlib.Path("diagnostico").mkdir(exist_ok=True)
 pathlib.Path("diagnostico/index.html").write_text(page(diag_head, diag_body, diag_meta))
 print("ok: index.html, diagnostico/index.html")

@@ -48,3 +48,9 @@ revoke all on public.leads from anon;
 grant insert on public.leads to anon;
 
 create index if not exists leads_created_at_idx on public.leads (created_at desc);
+
+-- auge / comercial para clínicas (novembro/2026)
+alter table public.leads add column if not exists origem text check (char_length(origem) <= 30);
+alter table public.leads add column if not exists empresa text check (char_length(empresa) <= 120);
+alter table public.leads add column if not exists respostas jsonb;
+alter table public.leads add column if not exists calculadora jsonb;
