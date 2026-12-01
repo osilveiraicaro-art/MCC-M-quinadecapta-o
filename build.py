@@ -54,10 +54,10 @@ calc_sec = section(body_part, 'id="calculadora"')
 quiz = section(body_part, 'id="quiz"')
 quiz_box = quiz[quiz.index('<div class="quiz" id="quiz">'):quiz.rindex("</div>\n  </div>\n</section>") + len("</div>")]
 diag_css = """<style>
-.dhero{padding-block:clamp(40px,6vw,72px) clamp(96px,12vw,136px)}
+.dhero{padding-block:clamp(48px,7vw,84px) clamp(230px,26vw,330px);text-align:center}\n.dhero .wrap{align-items:center}\n.dhero .lede{margin-inline:auto}\n.dhero .pillars-line{justify-content:center}
 .dhero .wrap{display:flex;flex-direction:column;gap:18px;max-width:860px}
 .dhero h1{font-size:clamp(1.9rem,4.4vw,3.1rem)}
-.dquiz{margin-top:clamp(-116px,-9vw,-76px);padding-bottom:clamp(48px,7vw,80px)}
+.dquiz{margin-top:clamp(-116px,-9vw,-76px);padding-bottom:clamp(48px,7vw,80px);position:relative;z-index:2}
 .dquiz .wrap{max-width:860px}
 .dfoot{padding-block:26px}
 .dfoot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
@@ -79,7 +79,7 @@ diag_body = f"""
 <section class="dhero s-azul">
   <div class="wrap">
     <span class="eyebrow">Diagnóstico comercial da clínica</span>
-    <h1 data-personal="{title_base}">{title_base}</h1>
+    <h1><span data-personal="Descubra em 2 minutos">Descubra em 2 minutos</span> <b>onde a sua clínica perde pacientes</b></h1>
     <p class="lede muted">Responda algumas perguntas sobre a operação comercial. No final, você vê a nota da clínica, os pontos que mais pesam e agenda uma reunião pelo WhatsApp.</p>
     <div class="pillars-line"><span>Gratuito</span><span>Leva 2 minutos</span><span>Resultado na hora</span></div>
   </div>
