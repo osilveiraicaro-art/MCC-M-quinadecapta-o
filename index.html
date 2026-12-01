@@ -397,11 +397,11 @@ h1 .hl,h2 .hl,h1 b,h2 b{font-weight:800;letter-spacing:-.04em}
 .logo b{font-weight:800}
 
 /* Movimento com o mouse (só em computador; o script liga a classe mouse-fx) */
-:root{--spot:rgba(47,67,240,.10)}
-.s-tinta,.s-azul{--spot:rgba(255,210,63,.13)}
+:root{--spot:rgba(47,67,240,.12)}
+.s-tinta,.s-azul{--spot:rgba(255,210,63,.156)}
 .mouse-fx .art > .bg-art{transform:scale(1.05);will-change:transform}
 .mouse-fx .leak-card,.mouse-fx .obj,.mouse-fx .step,.mouse-fx .node:not(.agents),.mouse-fx .calc-in,.mouse-fx .faq details,.mouse-fx .pay > div:not(.main),.mouse-fx .funnel,.mouse-fx .quiz,.mouse-fx .log{background-image:radial-gradient(280px circle at var(--mx,-999px) var(--my,-999px),var(--spot),transparent 70%)!important}
-.mouse-fx .s-tinta.art::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(460px circle at var(--mx,-999px) var(--my,-999px),rgba(140,153,255,.16),transparent 70%)}
+.mouse-fx .s-tinta.art::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(460px circle at var(--mx,-999px) var(--my,-999px),rgba(140,153,255,.19),transparent 70%)}
 </style>
 </head>
 <body>
@@ -1196,7 +1196,7 @@ var AUGE_CALC = { touched: false, total: 0, data: null };
     document.documentElement.classList.add("mouse-fx");
 
     /* 1. Profundidade: cada camada do cume anda uma distância diferente, com suavização */
-    const DEPTH = [6, 14, 26];
+    const DEPTH = [7.2, 16.8, 31.2];
     const scenes = jobs.filter(j => j[2] > 1).map(j => ({ el: j[0], tx: 0, ty: 0, x: 0, y: 0 }));
     let raf = 0;
     const tick = () => {
